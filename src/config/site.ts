@@ -11,6 +11,14 @@ export interface SiteConfig {
   email: string;
   disponibilite: string;
   siret: string;
+  /** Mentions légales : statut juridique de l'activité (ex. entreprise individuelle). */
+  statutJuridique: string;
+  /** Mentions légales : adresse publique (domicile ou domiciliation, choix d'Alex, issue #24). */
+  adresse: string;
+  /** Mentions légales : affiché ou non, choix d'Alex (issue #24). */
+  telephone: string;
+  /** Politique de confidentialité : durée de conservation des demandes reçues (issue #24). */
+  dureeConservation: string;
   calcomUrl: string;
   liens: {
     malt: string;
@@ -30,6 +38,10 @@ export const site: SiteConfig = {
   email: "[EMAIL]",
   disponibilite: "[DATE]",
   siret: "[SIRET]",
+  statutJuridique: "[STATUT JURIDIQUE]",
+  adresse: "[ADRESSE]",
+  telephone: "[TÉLÉPHONE]",
+  dureeConservation: "[DURÉE DE CONSERVATION]",
   calcomUrl: "[LIEN CAL.COM]",
   liens: { malt: "", linkedin: "", github: "" },
   offreRenfort: true, // passer à false en cas de CDI (retire CAT-04)

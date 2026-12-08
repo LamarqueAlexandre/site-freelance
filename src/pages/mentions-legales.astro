@@ -1,0 +1,75 @@
+---
+// Mentions légales et politique de confidentialité du formulaire (SPEC §4, issue #24).
+// Les données personnelles viennent de la config ; les emplacements entre crochets attendent les décisions d'Alex.
+// Texte à faire relire avant la mise en ligne.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+
+const hebergeur = {
+  nom: 'Cloudflare, Inc.',
+  adresse: '101 Townsend Street, San Francisco, CA 94107, États-Unis',
+  telephone: '+1 (650) 319-8930',
+  url: 'https://www.cloudflare.com',
+};
+
+const titreSection = 'font-display text-2xl leading-[1.15] font-bold lg:text-[28px]';
+const carte = 'flex flex-col gap-4 rounded-[10px] border border-line bg-surface p-[18px] lg:p-[30px]';
+const texte = 'text-[15px] leading-[1.65] text-muted lg:text-base';
+const liste = 'flex flex-col gap-2';
+const libelle = 'font-semibold text-text';
+const lien = 'text-text underline hover:text-accent';
+---
+
+<BaseLayout title={`Mentions légales | ${site.nom}`}>
+  <div class="mx-auto flex w-full max-w-[760px] flex-col gap-6 px-5 py-14 lg:gap-8 lg:py-24">
+    <header class="flex flex-col gap-3">
+      <p class="font-mono text-[11px] tracking-[0.06em] text-subtle uppercase lg:text-[13px]">Dernière mise à jour : [DATE]</p>
+      <h1 class="font-display text-4xl leading-[1.02] font-bold tracking-[-0.02em] lg:text-[56px] lg:leading-none">Mentions légales</h1>
+    </header>
+
+    <section aria-labelledby="editeur" class={carte}>
+      <h2 id="editeur" class={titreSection}>Éditeur du site</h2>
+      <ul class:list={[texte, liste]}>
+        <li><span class={libelle}>Nom :</span> {site.nom}</li>
+        <li><span class={libelle}>Statut :</span> {site.statutJuridique}</li>
+        <li><span class={libelle}>SIRET :</span> {site.siret}</li>
+        <li><span class={libelle}>Adresse :</span> {site.adresse}</li>
+        <li><span class={libelle}>Téléphone :</span> {site.telephone}</li>
+        <li><span class={libelle}>Email :</span> <a href={`mailto:${site.email}`} class={lien}>{site.email}</a></li>
+        <li><span class={libelle}>Directeur de la publication :</span> {site.nom}</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="hebergeur" class={carte}>
+      <h2 id="hebergeur" class={titreSection}>Hébergeur</h2>
+      <ul class:list={[texte, liste]}>
+        <li><span class={libelle}>Nom :</span> {hebergeur.nom} (Cloudflare Pages)</li>
+        <li><span class={libelle}>Adresse :</span> {hebergeur.adresse}</li>
+        <li><span class={libelle}>Téléphone :</span> {hebergeur.telephone}</li>
+        <li><span class={libelle}>Site :</span> <a href={hebergeur.url} class={lien}>{hebergeur.url.replace('https://', '')}</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="confidentialite" class={carte}>
+      <h2 id="confidentialite" class={titreSection}>Politique de confidentialité</h2>
+      <p class={texte}>Cette politique concerne le formulaire « Nouveau ticket » de la page d'accueil.</p>
+      <ul class:list={[texte, liste]}>
+        <li><span class={libelle}>Responsable du traitement :</span> {site.nom}, joignable à <a href={`mailto:${site.email}`} class={lien}>{site.email}</a>.</li>
+        <li><span class={libelle}>Données collectées :</span> nom, adresse email, catégorie, description et priorité de la demande.</li>
+        <li><span class={libelle}>Finalité :</span> Vos informations servent uniquement à répondre à votre demande. Elles ne sont ni revendues, ni utilisées pour de la prospection.</li>
+        <li><span class={libelle}>Base légale :</span> [BASE LÉGALE]</li>
+        <li><span class={libelle}>Sous-traitant :</span> le formulaire est transmis par le service <a href="https://web3forms.com" class={lien}>Web3Forms</a>, qui achemine la demande par email.</li>
+        <li><span class={libelle}>Hébergement :</span> le site est hébergé par {hebergeur.nom} (voir ci-dessus).</li>
+        <li><span class={libelle}>Durée de conservation :</span> {site.dureeConservation}</li>
+      </ul>
+      <p class={texte}>
+        Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation du traitement de vos données. Pour l'exercer, écrivez à <a href={`mailto:${site.email}`} class={lien}>{site.email}</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" class={lien}>cnil.fr</a>).
+      </p>
+    </section>
+
+    <section aria-labelledby="cookies" class={carte}>
+      <h2 id="cookies" class={titreSection}>Cookies</h2>
+      <p class={texte}>Ce site ne dépose aucun cookie.</p>
+    </section>
+  </div>
+</BaseLayout>

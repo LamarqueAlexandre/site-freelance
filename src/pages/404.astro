@@ -1,0 +1,19 @@
+---
+// Page introuvable, dans l'univers ticket (SPEC §4, issue #24).
+// Cloudflare Pages sert dist/404.html avec un vrai code 404 pour toute adresse inexistante.
+// Le ton et le texte définitifs attendent le choix d'Alex : [TEXTE 404] reste en attendant.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout title={`Ticket introuvable | ${site.nom}`} noindex>
+  <section class="mx-auto w-full max-w-[640px] px-5 py-14 lg:py-24">
+    <div class="flex flex-col gap-3.5 rounded-[10px] border border-line bg-surface p-[18px] lg:gap-4 lg:border-0 lg:p-[30px]">
+      <h1 class="font-display text-[40px] leading-[1.02] font-extrabold tracking-[-0.025em] lg:text-[56px] lg:leading-none">Ticket introuvable</h1>
+      <p class="text-[15px] leading-[1.6] text-muted lg:text-base">[TEXTE 404]</p>
+      <div class="mt-0 flex flex-col lg:mt-1.5 lg:flex-row">
+        <a href="/" class="rounded-lg bg-linear-135 from-grad-from to-grad-to px-4 py-3.5 text-center text-[15px] font-semibold text-bg lg:rounded-md lg:px-5 lg:py-[13px]">Retour à l'accueil</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
