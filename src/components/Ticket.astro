@@ -1,0 +1,75 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  numero: string;
+  priorite: string;
+  /** Affiché en bureau uniquement (absent de la maquette mobile). */
+  demandeur: string;
+  categorie: string;
+  description: string;
+  assigne: string;
+  /** Photo ronde de la personne assignée ; un emplacement [PHOTO] s'affiche tant qu'elle manque. */
+  photo?: ImageMetadata;
+  statut: string;
+  /** Version courte du statut, affichée en mobile. */
+  statutCourt: string;
+}
+
+const { numero, priorite, demandeur, categorie, description, assigne, photo, statut, statutCourt } = Astro.props;
+
+const libelle = 'font-mono text-[11px] text-subtle lg:pt-0.5 lg:text-xs';
+const ligne = 'col-span-2 lg:contents';
+---
+
+<div class="ombre-ticket rotate-1 [--encoche:9px] lg:rotate-[1.5deg] lg:[--encoche:11px]">
+  <div class="encoches-bas flex items-center justify-between gap-2.5 rounded-t-[10px] border border-b-0 border-line bg-surface px-[18px] py-3.5 font-mono text-[11px] lg:gap-3 lg:px-[26px] lg:py-5 lg:text-[13px]">
+    <span class="font-semibold">{numero}</span>
+    <span class="rounded bg-status-open px-2 py-[3px] font-semibold text-bg lg:px-2.5 lg:py-1">{priorite}</span>
+  </div>
+
+  <div aria-hidden="true" class="relative">
+    <span class="absolute -top-(--encoche) -left-(--encoche) size-[calc(var(--encoche)*2)] rounded-full border-r border-line lg:border-r-[1.5px] lg:border-text"></span>
+    <span class="absolute -top-(--encoche) -right-(--encoche) size-[calc(var(--encoche)*2)] rounded-full border-l border-line lg:border-l-[1.5px] lg:border-text"></span>
+  </div>
+
+  <dl class="encoches-haut grid grid-cols-2 gap-3 rounded-b-[10px] border border-t-2 border-line border-t-line-soft [border-top-style:dashed] bg-surface px-[18px] pt-4 pb-[18px] text-sm leading-[1.45] lg:grid-cols-[120px_1fr] lg:gap-x-4 lg:gap-y-3.5 lg:border-t-text lg:px-[26px] lg:pt-[22px] lg:pb-[26px] lg:text-[15px]">
+    <div class="hidden lg:contents">
+      <dt class={libelle}>DEMANDEUR</dt>
+      <dd>{demandeur}</dd>
+    </div>
+    <div class={ligne}>
+      <dt class={libelle}>CATÉGORIE</dt>
+      <dd class="mt-0.5 lg:mt-0">{categorie}</dd>
+    </div>
+    <div class={ligne}>
+      <dt class={libelle}>DESCRIPTION</dt>
+      <dd class="mt-0.5 lg:mt-0">{description}</dd>
+    </div>
+    <div class="lg:contents">
+      <dt class={libelle}>ASSIGNÉ À</dt>
+      <dd class="mt-1 flex items-center gap-2 font-semibold lg:mt-0 lg:gap-2.5">
+        {
+          photo ? (
+            <Image src={photo} alt={`Photo de ${assigne}`} width={36} height={36} class="size-[30px] shrink-0 rounded-full border-2 border-grad-from object-cover lg:size-9" />
+          ) : (
+            <span role="img" aria-label={`Photo de ${assigne}`} class="flex size-[30px] shrink-0 items-center justify-center rounded-full border-2 border-grad-from bg-surface-2 font-mono text-[7px] text-subtle lg:size-9 lg:text-[9px]">
+              <span class="lg:hidden">PHOTO</span>
+              <span class="hidden lg:inline">[PHOTO]</span>
+            </span>
+          )
+        }
+        {assigne}
+      </dd>
+    </div>
+    <div class="justify-self-end lg:contents">
+      <dt class={libelle}>STATUT</dt>
+      <dd class="mt-0.5 flex items-center gap-1.5 font-semibold text-status-done lg:mt-0 lg:gap-2">
+        <svg aria-hidden="true" class="size-4 lg:size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg>
+        <span class="lg:hidden">{statutCourt}</span>
+        <span class="hidden lg:inline">{statut}</span>
+      </dd>
+    </div>
+  </dl>
+</div>

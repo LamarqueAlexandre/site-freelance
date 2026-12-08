@@ -38,7 +38,7 @@
   --color-halo-indigo: #6366F1;
 
   /* Typographies : titres, texte, libellés « ticket » */
-  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
@@ -71,5 +71,34 @@
       radial-gradient(900px 620px at 92% -5%, color-mix(in srgb, var(--color-halo-violet) 38%, transparent), transparent 62%),
       radial-gradient(760px 520px at -5% 12%, color-mix(in srgb, var(--color-halo-blue) 20%, transparent), transparent 60%),
       radial-gradient(900px 700px at 50% 100%, color-mix(in srgb, var(--color-halo-indigo) 18%, transparent), transparent 60%);
+  }
+}
+
+/*
+ * Ticket : encoches réellement transparentes (SPEC §5.2).
+ * Le ticket est fait de deux moitiés ; chacune est découpée par un masque
+ * en demi-cercle aux deux extrémités de la ligne de séparation.
+ * Le rayon vient de la variable --encoche, définie sur le composant.
+ */
+@utility encoches-bas {
+  mask-image:
+    radial-gradient(circle at 0 100%, transparent var(--encoche), black calc(var(--encoche) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--encoche), black calc(var(--encoche) + 0.5px));
+  mask-composite: intersect;
+}
+
+@utility encoches-haut {
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--encoche), black calc(var(--encoche) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--encoche), black calc(var(--encoche) + 0.5px));
+  mask-composite: intersect;
+}
+
+/* Ombre violette du ticket : drop-shadow suit la forme découpée, contrairement à box-shadow. */
+@utility ombre-ticket {
+  filter: drop-shadow(0 24px 30px color-mix(in srgb, var(--color-halo-violet) 35%, transparent));
+
+  @variant lg {
+    filter: drop-shadow(0 30px 40px color-mix(in srgb, var(--color-halo-violet) 35%, transparent));
   }
 }
