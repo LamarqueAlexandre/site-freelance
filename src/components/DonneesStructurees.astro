@@ -1,0 +1,52 @@
+---
+/**
+ * Données structurées JSON-LD (SPEC §10) : ProfessionalService et Person.
+ * Toutes les valeurs viennent de la config ; les liens vides sont ignorés.
+ */
+import { site } from '../config/site';
+
+const url = Astro.site?.href;
+const idPersonne = url ? `${url}#personne` : undefined;
+const profils = Object.values(site.liens).filter((lien) => lien !== '');
+
+const adresse = {
+  '@type': 'PostalAddress',
+  addressLocality: site.ville,
+  addressRegion: 'Hauts-de-France',
+  addressCountry: 'FR',
+};
+
+const personne = {
+  '@type': 'Person',
+  '@id': idPersonne,
+  name: site.nom,
+  jobTitle: 'Développeur backend PHP freelance',
+  email: site.email,
+  address: adresse,
+  url,
+  ...(profils.length > 0 && { sameAs: profils }),
+};
+
+const service = {
+  '@type': 'ProfessionalService',
+  name: `${site.nom} — Développeur backend PHP freelance`,
+  description: site.metaDescription,
+  url,
+  email: site.email,
+  address: adresse,
+  // « Lille / Hauts-de-France / à distance » : le travail à distance est représenté par la France entière.
+  areaServed: [
+    { '@type': 'City', name: site.ville },
+    { '@type': 'AdministrativeArea', name: 'Hauts-de-France' },
+    { '@type': 'Country', name: 'France' },
+  ],
+  founder: { '@id': idPersonne },
+};
+
+const donnees = {
+  '@context': 'https://schema.org',
+  '@graph': [service, personne],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(donnees)} />

@@ -24,6 +24,9 @@ const {
   description = site.metaDescription,
   noindex = false,
 } = Astro.props;
+
+// URL absolue de la page, à partir de `site` (astro.config.mjs).
+const urlCanonique = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -35,11 +38,16 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={urlCanonique} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={urlCanonique} />
+
+    <!-- Éléments propres à une page (données structurées…) -->
+    <slot name="head" />
   </head>
   <!-- Quand la barre d'action mobile est présente, le bas de page lui réserve sa hauteur (89 px + zone de sécurité). -->
   <body class="max-lg:has-[[data-barre-mobile]:not([hidden])]:pb-[calc(89px+env(safe-area-inset-bottom))]">

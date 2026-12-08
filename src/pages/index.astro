@@ -7,9 +7,11 @@ import TicketsResolus from '../components/TicketsResolus.astro';
 import Cycle from '../components/Cycle.astro';
 import Contact from '../components/Contact.astro';
 import BarreActionMobile from '../components/BarreActionMobile.astro';
+import DonneesStructurees from '../components/DonneesStructurees.astro';
 ---
 
 <BaseLayout>
+  <DonneesStructurees slot="head" />
   <Hero />
   <Categories />
   <Profil />

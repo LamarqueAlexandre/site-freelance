@@ -8,7 +8,7 @@ const cleWeb3forms = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 
 // Sans JavaScript, Web3Forms redirige vers cette page après l'envoi. Il lui faut une URL absolue :
 // elle n'est donc générée que lorsque `site` est défini dans astro.config.mjs (issue SEO technique).
-const redirection = Astro.site ? new URL('/ticket-envoye', Astro.site).href : undefined;
+const redirection = Astro.site ? new URL('/ticket-envoye/', Astro.site).href : undefined;
 
 const priorites = ['Pas pressé', 'Dans le mois', 'Urgent'];
 const prioriteParDefaut = 'Dans le mois';
