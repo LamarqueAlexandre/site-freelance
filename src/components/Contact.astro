@@ -1,0 +1,46 @@
+---
+import FormulaireTicket from './FormulaireTicket.astro';
+import { site } from '../config/site';
+
+// Liens de contact : affichés tels quels pour l'instant (décision d'Alex, issue #9).
+// Un lien vide pointe vers « # » ; le vrai comportement sera branché en fin de projet.
+const liens = [
+  { href: `mailto:${site.email}`, bureau: site.email, mobile: site.email },
+  { href: site.liens.malt || '#', bureau: 'Profil Malt', mobile: 'Malt' },
+  { href: site.liens.linkedin || '#', bureau: 'LinkedIn', mobile: 'LinkedIn' },
+  { href: site.liens.github || '#', bureau: 'GitHub', mobile: 'GitHub' },
+];
+---
+
+<section id="ticket" aria-labelledby="ticket-titre" class="bg-linear-200 from-section-to to-section-from lg:bg-linear-160 lg:from-section-from lg:to-section-to">
+  <div class="mx-auto flex w-full max-w-[1264px] flex-col gap-[18px] px-5 py-14 lg:flex-row lg:flex-wrap lg:items-start lg:gap-14 lg:px-8 lg:py-24">
+    <div class="contents lg:flex lg:min-w-0 lg:flex-[1_1_340px] lg:flex-col lg:gap-5">
+      <h2 id="ticket-titre" class="font-display text-4xl leading-[1.02] font-bold tracking-[-0.02em] lg:text-[56px] lg:leading-none">Ouvrez votre ticket.</h2>
+      <p class="text-[15px] leading-[1.6] text-muted lg:text-lg">Décrivez votre besoin en quelques lignes. Je vous réponds sous 48 h avec les prochaines étapes.</p>
+
+      <div id="reserver" class="flex flex-col gap-2.5 rounded-[10px] border border-line bg-bg/55 p-4 lg:gap-3 lg:p-[22px]">
+        <p class="font-mono text-[11px] font-semibold tracking-[0.06em] text-status-open lg:text-xs">PLUS RAPIDE</p>
+        <p class="text-[15px] leading-normal lg:text-base lg:leading-[1.55]">Réservez directement un appel de 30 min, gratuit et sans engagement.</p>
+        <a href={site.calcomUrl} class="flex items-center justify-center gap-2.5 rounded-lg border border-status-open px-4 py-[13px] text-[15px] font-semibold hover:text-accent lg:self-start lg:rounded-md lg:px-5">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+          Réserver un créneau
+        </a>
+      </div>
+
+      <ul class="order-last flex flex-wrap gap-x-5 gap-y-2.5 pt-1.5 text-[15px] lg:order-none lg:mt-1 lg:flex-col lg:pt-0 lg:text-base">
+        {
+          liens.map((lien) => (
+            <li>
+              <a href={lien.href} class="underline hover:text-accent">
+                <span class="lg:hidden">{lien.mobile}</span>
+                <span class="hidden lg:inline">{lien.bureau}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <FormulaireTicket />
+  </div>
+</section>

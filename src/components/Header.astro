@@ -1,10 +1,13 @@
 ---
 import { site } from '../config/site';
 
+// Hors de la page d'accueil, les ancres renvoient vers l'accueil (/#categories…).
+const accueil = Astro.url.pathname === '/' ? '' : '/';
+
 const liens = [
-  { href: '#categories', libelle: 'Services' },
-  { href: '#resolus', libelle: 'Tickets résolus' },
-  { href: '#cycle', libelle: 'Méthode' },
+  { href: `${accueil}#categories`, libelle: 'Services' },
+  { href: `${accueil}#resolus`, libelle: 'Tickets résolus' },
+  { href: `${accueil}#cycle`, libelle: 'Méthode' },
 ];
 
 const boutonPrincipal =
@@ -12,14 +15,14 @@ const boutonPrincipal =
 ---
 
 <header class="mx-auto flex w-full max-w-[1264px] items-center justify-between gap-4 px-5 py-3.5 lg:px-8 lg:py-[22px]">
-  <a href="#top" class="flex items-center gap-2.5 lg:gap-3">
+  <a href={`${accueil}#top`} class="flex items-center gap-2.5 lg:gap-3">
     <span class="rounded border border-line px-[7px] py-[3px] font-mono text-[11px] font-semibold lg:px-2 lg:py-1 lg:text-xs">#2019</span>
     <span class="font-display text-lg font-bold lg:text-xl">{site.nom}</span>
   </a>
 
   <nav aria-label="Navigation principale" class="hidden items-center gap-7 text-[15px] lg:flex">
     {liens.map((lien) => <a href={lien.href} class="hover:text-accent">{lien.libelle}</a>)}
-    <a href="#ticket" class:list={[boutonPrincipal, 'px-5 py-3']}>Ouvrir un ticket</a>
+    <a href={`${accueil}#ticket`} class:list={[boutonPrincipal, 'px-5 py-3']}>Ouvrir un ticket</a>
   </nav>
 
   <button
@@ -47,7 +50,7 @@ const boutonPrincipal =
       ))
     }
   </ul>
-  <a href="#ticket" class:list={[boutonPrincipal, 'mt-2 flex min-h-11 items-center justify-center px-5 text-[15px]']}>Ouvrir un ticket</a>
+  <a href={`${accueil}#ticket`} class:list={[boutonPrincipal, 'mt-2 flex min-h-11 items-center justify-center px-5 text-[15px]']}>Ouvrir un ticket</a>
 </nav>
 
 <script>

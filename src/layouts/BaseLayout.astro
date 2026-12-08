@@ -15,11 +15,14 @@ import { site } from '../config/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Exclut la page des moteurs de recherche (pages techniques comme /ticket-envoye). */
+  noindex?: boolean;
 }
 
 const {
   title = `Développeur Symfony & Laravel freelance à Lille | ${site.nom}`,
   description = site.metaDescription,
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -31,6 +34,7 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />

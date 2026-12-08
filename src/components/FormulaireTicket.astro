@@ -1,0 +1,179 @@
+---
+import ConfirmationTicket from './ConfirmationTicket.astro';
+import { categories } from '../config/categories';
+import { site } from '../config/site';
+
+// Clé Web3Forms : variable d'environnement, jamais dans le code (SPEC §7).
+const cleWeb3forms = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+
+// Sans JavaScript, Web3Forms redirige vers cette page après l'envoi. Il lui faut une URL absolue :
+// elle n'est donc générée que lorsque `site` est défini dans astro.config.mjs (issue SEO technique).
+const redirection = Astro.site ? new URL('/ticket-envoye', Astro.site).href : undefined;
+
+const priorites = ['Pas pressé', 'Dans le mois', 'Urgent'];
+const prioriteParDefaut = 'Dans le mois';
+
+const libelle = 'font-mono text-[11px] font-semibold lg:text-xs';
+const champ =
+  'w-full rounded-md border border-line bg-bg p-3 font-sans text-base text-text placeholder:text-subtle aria-invalid:border-status-open lg:px-3.5 lg:text-[15px]';
+const erreur = 'text-[13px] text-status-open';
+const boutonPrincipal = 'rounded-lg bg-linear-135 from-grad-from to-grad-to font-semibold text-bg lg:rounded-md';
+---
+
+<form
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  data-formulaire-ticket
+  class="flex flex-col gap-3.5 rounded-[10px] border border-line bg-surface p-[18px] lg:flex-[999_1_500px] lg:gap-[18px] lg:border-0 lg:p-[30px]"
+>
+  <input type="hidden" name="access_key" value={cleWeb3forms} />
+  <input type="hidden" name="subject" value="Nouveau ticket" />
+  {redirection && <input type="hidden" name="redirect" value={redirection} />}
+  <!-- Anti-spam : champ piège invisible, rempli uniquement par les robots. -->
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+  <div data-etat-saisie class="flex flex-col gap-3.5 lg:gap-[18px]">
+    <p class="border-b-2 border-dashed border-line-soft pb-3 font-mono text-[11px] font-semibold lg:border-text lg:pb-3.5 lg:text-[13px]">NOUVEAU TICKET</p>
+
+    <div class="flex flex-col gap-3.5 lg:grid lg:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] lg:gap-[18px]">
+      <div class="flex flex-col gap-1.5 lg:gap-[7px]">
+        <label for="ticket-demandeur" class={libelle}>DEMANDEUR *</label>
+        <input id="ticket-demandeur" name="demandeur" type="text" required autocomplete="name" placeholder="Votre nom" aria-describedby="ticket-demandeur-erreur" data-message-vide="Indiquez votre nom." class={champ} />
+        <p id="ticket-demandeur-erreur" class={erreur} hidden></p>
+      </div>
+      <div class="flex flex-col gap-1.5 lg:gap-[7px]">
+        <label for="ticket-email" class={libelle}>EMAIL *</label>
+        <input id="ticket-email" name="email" type="email" required autocomplete="email" placeholder="vous@entreprise.fr" aria-describedby="ticket-email-erreur" data-message-vide="Indiquez votre adresse email." data-message-format="Cette adresse email n'est pas valide (exemple : vous@entreprise.fr)." class={champ} />
+        <p id="ticket-email-erreur" class={erreur} hidden></p>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1.5 lg:gap-[7px]">
+      <label for="ticket-categorie" class={libelle}>CATÉGORIE</label>
+      <select id="ticket-categorie" name="categorie" required class={champ}>
+        {categories.map((categorie, index) => <option selected={index === 0}>{categorie.code} · {categorie.titre}</option>)}
+      </select>
+    </div>
+
+    <div class="flex flex-col gap-1.5 lg:gap-[7px]">
+      <label for="ticket-description" class={libelle}>DESCRIPTION *</label>
+      <textarea id="ticket-description" name="description" required rows="4" placeholder="Contexte, objectif, délai souhaité…" aria-describedby="ticket-description-erreur" data-message-vide="Décrivez votre besoin en quelques lignes." class:list={[champ, 'resize-y']}></textarea>
+      <p id="ticket-description-erreur" class={erreur} hidden></p>
+    </div>
+
+    <fieldset class="flex flex-col gap-1 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-[22px] lg:gap-y-2.5">
+      <legend class:list={[libelle, 'mb-1.5 lg:mb-2.5']}>PRIORITÉ</legend>
+      {
+        priorites.map((priorite) => (
+          <label class="flex min-h-9 items-center gap-2.5 text-[15px] lg:min-h-0 lg:gap-2">
+            <input type="radio" name="priorite" value={priorite} required checked={priorite === prioriteParDefaut} class="size-4" />
+            {priorite}
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <p data-message-erreur role="alert" class="rounded-md border border-status-open p-3 text-sm leading-[1.55]" hidden>
+      L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-moi directement à <a href={`mailto:${site.email}`} class="font-semibold underline">{site.email}</a>.
+    </p>
+
+    <div class="flex flex-col gap-3.5 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-5">
+      <button type="submit" data-bouton-envoi class:list={[boutonPrincipal, 'cursor-pointer px-5 py-[15px] text-base disabled:cursor-wait disabled:opacity-70 lg:px-7 lg:py-4']}>Envoyer le ticket</button>
+      <span class="text-xs text-subtle lg:text-[13px]">* Champs obligatoires</span>
+    </div>
+
+    <p class="flex gap-2 text-xs leading-[1.55] text-subtle lg:gap-2.5 lg:text-[13px]">
+      <svg aria-hidden="true" class="mt-0.5 size-[15px] shrink-0 lg:size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+      Vos informations servent uniquement à répondre à votre demande. Elles ne sont ni revendues, ni utilisées pour de la prospection.
+    </p>
+  </div>
+
+  <div data-etat-envoye role="status" hidden>
+    <ConfirmationTicket niveauTitre="h3" idTitre="ticket-confirmation-titre">
+      <a href={site.calcomUrl} class:list={[boutonPrincipal, 'px-4 py-3.5 text-center text-[15px] lg:px-5 lg:py-[13px]']}>Réserver un créneau sans attendre</a>
+      <button type="button" data-nouveau-ticket class="cursor-pointer rounded-lg border border-line px-4 py-[13px] text-[15px] font-semibold lg:rounded-md lg:px-5">Ouvrir un autre ticket</button>
+    </ConfirmationTicket>
+  </div>
+</form>
+
+<script>
+  const formulaire = document.querySelector<HTMLFormElement>('[data-formulaire-ticket]');
+
+  if (formulaire) {
+    const saisie = formulaire.querySelector<HTMLElement>('[data-etat-saisie]');
+    const envoye = formulaire.querySelector<HTMLElement>('[data-etat-envoye]');
+    const messageErreur = formulaire.querySelector<HTMLElement>('[data-message-erreur]');
+    const boutonEnvoi = formulaire.querySelector<HTMLButtonElement>('[data-bouton-envoi]');
+    const boutonNouveau = formulaire.querySelector<HTMLButtonElement>('[data-nouveau-ticket]');
+    const titreConfirmation = document.getElementById('ticket-confirmation-titre');
+    const champs = Array.from(formulaire.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-message-vide]'));
+
+    // Avec JavaScript, les messages d'erreur en français remplacent les bulles du navigateur.
+    formulaire.noValidate = true;
+
+    const verifier = (champ: HTMLInputElement | HTMLTextAreaElement): boolean => {
+      const zone = document.getElementById(`${champ.id}-erreur`);
+      let message = '';
+      if (champ.validity.valueMissing) message = champ.dataset.messageVide ?? '';
+      else if (champ.validity.typeMismatch) message = champ.dataset.messageFormat ?? '';
+
+      if (zone) {
+        zone.textContent = message;
+        zone.hidden = message === '';
+      }
+      if (message) champ.setAttribute('aria-invalid', 'true');
+      else champ.removeAttribute('aria-invalid');
+      return message === '';
+    };
+
+    // Une fois signalée, l'erreur se met à jour pendant la saisie.
+    champs.forEach((champ) => {
+      champ.addEventListener('input', () => {
+        if (champ.hasAttribute('aria-invalid')) verifier(champ);
+      });
+    });
+
+    formulaire.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!saisie || !envoye || !messageErreur || !boutonEnvoi) return;
+
+      const invalides = champs.filter((champ) => !verifier(champ));
+      if (invalides.length > 0) {
+        invalides[0]?.focus();
+        return;
+      }
+
+      messageErreur.hidden = true;
+      boutonEnvoi.disabled = true;
+      formulaire.setAttribute('aria-busy', 'true');
+
+      try {
+        const reponse = await fetch(formulaire.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(formulaire),
+        });
+        const resultat: { success?: boolean } = await reponse.json();
+        if (!reponse.ok || !resultat.success) throw new Error('Envoi refusé');
+
+        saisie.hidden = true;
+        envoye.hidden = false;
+        titreConfirmation?.focus();
+      } catch {
+        messageErreur.hidden = false;
+      } finally {
+        boutonEnvoi.disabled = false;
+        formulaire.removeAttribute('aria-busy');
+      }
+    });
+
+    boutonNouveau?.addEventListener('click', () => {
+      if (!saisie || !envoye) return;
+      formulaire.reset();
+      champs.forEach((champ) => champ.removeAttribute('aria-invalid'));
+      envoye.hidden = true;
+      saisie.hidden = false;
+      document.getElementById('ticket-demandeur')?.focus();
+    });
+  }
+</script>
