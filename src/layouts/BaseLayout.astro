@@ -1,7 +1,6 @@
 ---
 // Polices auto-hébergées (SPEC §3) : uniquement les graisses utilisées.
-// Bricolage Grotesque en version variable : l'axe de taille optique (opsz) resserre les grands titres, comme la maquette.
-import '@fontsource-variable/bricolage-grotesque/opsz.css';
+// Bricolage Grotesque (variable, axe opsz) est déclarée dans global.css, en font-display: optional.
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
@@ -39,6 +38,8 @@ const urlCanonique = new URL(Astro.url.pathname, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {
       [policeTitres, policeTexte, policeLibelles].map((police) => (
         <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
