@@ -1,0 +1,17 @@
+---
+// Page de confirmation après un envoi du formulaire sans JavaScript (décision d'Alex, issue #9).
+// Web3Forms y redirige le visiteur ; elle n'est pas indexée par les moteurs de recherche.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConfirmationTicket from '../components/ConfirmationTicket.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout title={`Ticket enregistré | ${site.nom}`} noindex>
+  <section class="mx-auto w-full max-w-[640px] px-5 py-14 lg:py-24">
+    <div class="rounded-[10px] border border-line bg-surface p-[18px] lg:border-0 lg:p-[30px]">
+      <ConfirmationTicket niveauTitre="h1">
+        <a href="/" class="rounded-lg bg-linear-135 from-grad-from to-grad-to px-4 py-3.5 text-center text-[15px] font-semibold text-bg lg:rounded-md lg:px-5 lg:py-[13px]">Retour à l'accueil</a>
+      </ConfirmationTicket>
+    </div>
+  </section>
+</BaseLayout>
