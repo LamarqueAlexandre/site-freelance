@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import TicketResolu from './TicketResolu.astro';
+
+const tickets = (await getCollection('tickets', ({ data }) => data.publie)).sort(
+  (a, b) => a.data.ordre - b.data.ordre,
+);
+---
+
+<section id="resolus" aria-labelledby="resolus-titre" class="border-y border-line bg-band/70 lg:border-y-[1.5px] lg:border-text">
+  <div class="mx-auto flex w-full max-w-[1264px] flex-col gap-[22px] px-5 py-14 lg:gap-11 lg:px-8 lg:py-24">
+    <h2 id="resolus-titre" class="font-display text-[30px] leading-[1.08] font-bold tracking-[-0.02em] lg:text-5xl lg:leading-[1.05]">Tickets résolus</h2>
+    <ul class="flex flex-col gap-3.5 lg:grid lg:grid-cols-[repeat(auto-fit,minmax(310px,1fr))] lg:gap-6">
+      {
+        tickets.map(({ data }) => (
+          <li>
+            <TicketResolu
+              numero={data.numero}
+              titre={data.titre}
+              probleme={data.probleme}
+              intervention={data.intervention}
+              resultat={data.resultat}
+              stack={data.stack}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

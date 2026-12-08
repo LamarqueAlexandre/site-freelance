@@ -1,0 +1,35 @@
+---
+interface Props {
+  numero: string;
+  titre: string;
+  probleme: string;
+  intervention: string;
+  resultat: string;
+  stack: string[];
+}
+
+const { numero, titre, probleme, intervention, resultat, stack } = Astro.props;
+
+const libelle = 'font-mono text-[11px] text-subtle lg:text-xs';
+---
+
+<article class="relative flex h-full flex-col gap-3 rounded-[10px] border border-line bg-surface p-[18px] lg:gap-4 lg:p-[26px]">
+  <span class="absolute top-4 right-3.5 -rotate-8 rounded border-2 border-status-done px-2 py-0.5 font-mono text-[11px] font-semibold tracking-[0.08em] text-status-done lg:top-[22px] lg:right-5 lg:px-2.5 lg:py-[3px] lg:text-[13px]">RÉSOLU</span>
+  <span class="font-mono text-[11px] font-semibold text-subtle lg:text-xs">{numero}</span>
+  <h3 class="pr-[72px] font-display text-[19px] leading-[1.25] font-bold lg:pr-20 lg:text-[22px] lg:leading-[1.2]">{titre}</h3>
+  <dl class="flex flex-col gap-2.5 text-sm leading-normal lg:gap-3 lg:text-[15px] lg:leading-[1.55]">
+    <div>
+      <dt class={libelle}>PROBLÈME</dt>
+      <dd class="mt-0.5">{probleme}</dd>
+    </div>
+    <div>
+      <dt class={libelle}>INTERVENTION</dt>
+      <dd class="mt-0.5">{intervention}</dd>
+    </div>
+    <div>
+      <dt class={libelle}>RÉSULTAT</dt>
+      <dd class="mt-0.5 font-semibold">{resultat}</dd>
+    </div>
+  </dl>
+  <p class="font-mono text-[11px] text-accent lg:text-xs">{stack.join(' · ')}</p>
+</article>
