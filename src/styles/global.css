@@ -29,6 +29,9 @@
   /* Fond de la section Tickets résolus (utilisé à 70 % : bg-band/70) */
   --color-band: #0F1430;
 
+  /* Ombre de la barre d'action mobile (utilisée à 45 %) */
+  --color-shadow: #000000;
+
   /* Statuts des tickets */
   --color-status-open: #C4B5FD;
   --color-status-qualified: #A5B4FC;
@@ -49,6 +52,12 @@
 @layer base {
   html {
     color-scheme: dark;
+    /* En mobile, l'en-tête collant (72 px) ne doit pas recouvrir la cible des ancres. */
+    scroll-padding-top: 72px;
+
+    @variant lg {
+      scroll-padding-top: 0;
+    }
   }
 
   body {
