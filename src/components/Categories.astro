@@ -1,0 +1,27 @@
+---
+import CategoryCard from './CategoryCard.astro';
+import { categories } from '../config/categories';
+---
+
+<section id="categories" aria-labelledby="categories-titre" class="bg-linear-160 from-section-from to-section-to">
+  <div class="mx-auto flex w-full max-w-[1264px] flex-col gap-[22px] px-5 py-14 lg:gap-11 lg:px-8 lg:py-24">
+    <div class="flex flex-col gap-[22px] lg:flex-row lg:flex-wrap lg:items-end lg:justify-between lg:gap-6">
+      <h2 id="categories-titre" class="font-display text-[30px] leading-[1.08] font-bold tracking-[-0.02em] lg:max-w-[640px] lg:text-5xl lg:leading-[1.05]">
+        Choisissez la catégorie de votre ticket
+      </h2>
+      <p class="text-[15px] leading-[1.6] text-muted lg:max-w-[400px] lg:text-[17px]">
+        Créer une application, reprendre un code existant ou intervenir sur un point précis : je prends le temps de comprendre votre application avant d'y toucher, et je livre une solution durable, pas un pansement. Chaque demande est prise en charge par moi, de bout en bout.
+      </p>
+    </div>
+
+    <ul class="flex flex-col gap-3 lg:grid lg:grid-cols-[repeat(auto-fit,minmax(255px,1fr))] lg:gap-5">
+      {
+        categories.map((categorie) => (
+          <li>
+            <CategoryCard code={categorie.code} titre={categorie.titre} texte={categorie.texte} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
