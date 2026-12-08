@@ -14,6 +14,8 @@ const boutonPrincipal =
   'rounded-md bg-linear-135 from-grad-from to-grad-to font-semibold text-bg';
 ---
 
+<!-- En mobile, l'en-tête (et son menu) reste collé en haut ; il prend un fond dès que la page défile. -->
+<div data-entete class="sticky top-0 z-40 border-b border-transparent data-[defile]:border-line data-[defile]:bg-bg/90 lg:static lg:border-b-0 lg:data-[defile]:bg-transparent">
 <header class="mx-auto flex w-full max-w-[1264px] items-center justify-between gap-4 px-5 py-3.5 lg:px-8 lg:py-[22px]">
   <a href={`${accueil}#top`} class="flex items-center gap-2.5 lg:gap-3">
     <span class="rounded border border-line px-[7px] py-[3px] font-mono text-[11px] font-semibold lg:px-2 lg:py-1 lg:text-xs">#2019</span>
@@ -52,8 +54,17 @@ const boutonPrincipal =
   </ul>
   <a href={`${accueil}#ticket`} class:list={[boutonPrincipal, 'mt-2 flex min-h-11 items-center justify-center px-5 text-[15px]']}>Ouvrir un ticket</a>
 </nav>
+</div>
 
 <script>
+  // Fond de l'en-tête collant : appliqué dès que la page a défilé.
+  const entete = document.querySelector<HTMLElement>('[data-entete]');
+  if (entete) {
+    const majFond = () => entete.toggleAttribute('data-defile', window.scrollY > 0);
+    majFond();
+    window.addEventListener('scroll', majFond, { passive: true });
+  }
+
   const bouton = document.querySelector<HTMLButtonElement>('[data-menu-bouton]');
   const menu = document.getElementById('menu-mobile');
 

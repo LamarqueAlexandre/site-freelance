@@ -41,7 +41,8 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
   </head>
-  <body>
+  <!-- Quand la barre d'action mobile est présente, le bas de page lui réserve sa hauteur (89 px + zone de sécurité). -->
+  <body class="max-lg:has-[[data-barre-mobile]:not([hidden])]:pb-[calc(89px+env(safe-area-inset-bottom))]">
     <div class="bg-halos flex min-h-screen flex-col">
       <Header />
       <main class="flex-1">
