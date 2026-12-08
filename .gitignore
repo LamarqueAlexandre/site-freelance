@@ -1,0 +1,19 @@
+# Dépendances
+node_modules/
+
+# Build
+dist/
+.astro/
+
+# Variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Réglages locaux Claude Code
+.claude/settings.local.json
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+npm-debug.log*

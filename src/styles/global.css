@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de design (SPEC §3).
+ * La palette par défaut de Tailwind est désactivée : seules ces couleurs existent
+ * comme utilitaires (bg-surface, text-muted…). Un token manquant s'ajoute ici.
+ */
+@theme {
+  --color-*: initial;
+
+  --color-bg: #0B0F24;
+  --color-surface: #141A3D;
+  --color-surface-2: #1B2252;
+  --color-line: #2F3A78;
+  --color-line-soft: #2E3768;
+  --color-text: #EEF1FF;
+  --color-muted: #B4BCDB;
+  --color-subtle: #A3ACCF;
+  --color-accent: #9DB4FF;
+
+  /* Dégradé des boutons principaux et de la fin du titre */
+  --color-grad-from: #A78BFA;
+  --color-grad-to: #7DD3FC;
+
+  /* Dégradé de fond des sections Catégories et Contact */
+  --color-section-from: #141A45;
+  --color-section-to: #1D1352;
+
+  /* Statuts des tickets */
+  --color-status-open: #C4B5FD;
+  --color-status-qualified: #A5B4FC;
+  --color-status-progress: #7DD3FC;
+  --color-status-done: #86EFAC;
+
+  /* Typographies : titres, texte, libellés « ticket » */
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+  }
+}
