@@ -13,8 +13,10 @@ const liens = [
 ---
 
 <section id="ticket" aria-labelledby="ticket-titre" class="bg-linear-200 from-section-to to-section-from lg:bg-linear-160 lg:from-section-from lg:to-section-to">
-  <div class="mx-auto flex w-full max-w-[1264px] flex-col gap-[18px] px-5 py-14 lg:flex-row lg:flex-wrap lg:items-start lg:gap-14 lg:px-8 lg:py-24">
-    <div class="contents lg:flex lg:min-w-0 lg:flex-[1_1_340px] lg:flex-col lg:gap-5">
+  <!-- Ordre du HTML = ordre de lecture et de tabulation en mobile : textes, encadré, formulaire, liens.
+       En bureau, une grille replace les liens dans la colonne de gauche, sous l'encadré. -->
+  <div class="mx-auto flex w-full max-w-[1264px] flex-col gap-[18px] px-5 py-14 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-6 lg:px-8 lg:py-24">
+    <div class="contents lg:col-start-1 lg:row-start-1 lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
       <h2 id="ticket-titre" class="font-display text-4xl leading-[1.02] font-bold tracking-[-0.02em] lg:text-[56px] lg:leading-none">Ouvrez votre ticket.</h2>
       <p class="text-[15px] leading-[1.6] text-muted lg:text-lg">Décrivez votre besoin en quelques lignes. Je vous réponds sous 48 h avec les prochaines étapes.</p>
 
@@ -26,8 +28,13 @@ const liens = [
           Réserver un créneau
         </a>
       </div>
+    </div>
 
-      <ul class="order-last flex flex-wrap gap-x-5 gap-y-2.5 pt-1.5 text-[15px] lg:order-none lg:mt-1 lg:flex-col lg:pt-0 lg:text-base">
+    <div class="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <FormulaireTicket />
+    </div>
+
+    <ul class="flex flex-wrap gap-x-5 gap-y-2.5 pt-1.5 text-[15px] lg:col-start-1 lg:row-start-2 lg:flex-col lg:self-start lg:pt-0 lg:text-base">
         {
           liens.map((lien) => (
             <li>
@@ -38,9 +45,6 @@ const liens = [
             </li>
           ))
         }
-      </ul>
-    </div>
-
-    <FormulaireTicket />
+    </ul>
   </div>
 </section>
