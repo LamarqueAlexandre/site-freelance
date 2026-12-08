@@ -9,6 +9,10 @@ export default defineConfig({
   // Elle sert aux URL absolues : canonical, Open Graph, sitemap, robots.txt, redirection Web3Forms.
   site: 'https://site-freelance-2fz.pages.dev',
   output: 'static',
+  build: {
+    // CSS intégré dans la page : une requête bloquante de moins au premier affichage (Lighthouse, issue #12).
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       // Page technique de confirmation (envoi sans JavaScript), en noindex.
