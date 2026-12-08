@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil V10 — Ticket sombre et dégradés</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0B0F24}
+a{color:#EEF1FF}a:hover{color:#9DB4FF}
+input,textarea,select{font:inherit;color:#EEF1FF}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #EEF1FF; background: radial-gradient(900px 620px at 92% -5%, rgba(124, 92, 255, 0.38), transparent 62%), radial-gradient(760px 520px at -5% 12%, rgba(56, 189, 248, 0.20), transparent 60%), radial-gradient(900px 700px at 50% 100%, rgba(99, 102, 241, 0.18), transparent 60%), #0B0F24; min-height: 100vh">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; border: 1px solid #2F3A78; border-radius: 4px; padding: 4px 8px">#2019</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 700">Alex [NOM]</span>
+</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px">
+<a href="#categories" style="text-decoration: none">Services</a>
+<a href="#resolus" style="text-decoration: none">Tickets résolus</a>
+<a href="#cycle" style="text-decoration: none">Méthode</a>
+<a href="#ticket" style="text-decoration: none; background: {{grad}}; color: #0B0F24; padding: 12px 20px; border-radius: 6px; font-weight: 600">Ouvrir un ticket</a>
+</nav>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 104px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #A3ACCF">Développeur backend freelance · Symfony &amp; Laravel · Lille &amp; remote</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; line-height: 0.98; letter-spacing: -0.03em; font-weight: 800">Un projet ou un problème sur votre application PHP ? <span style="background: {{grad}}; -webkit-background-clip: text; background-clip: text; color: transparent">Ouvrez un ticket.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #B4BCDB; max-width: 600px">Je conçois, je développe et je reprends vos applications Symfony et Laravel : API, back-offices, outils métier, jusqu'à leur mise en ligne. Développeur depuis 2019 et ancien technicien support, je sais ce qu'une appli qui lâche coûte à ceux qui l'utilisent.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a href="#ticket" style="text-decoration: none; background: {{grad}}; color: #0B0F24; padding: 16px 28px; border-radius: 6px; font-weight: 600; font-size: 16px">Ouvrir un ticket</a>
+<a href="#resolus" style="text-decoration: none; border: 1px solid #2F3A78; padding: 15px 26px; border-radius: 6px; font-weight: 600; font-size: 16px">Voir les tickets résolus</a>
+</div>
+</div>
+
+<div style="flex: 1 1 400px; min-width: 0; position: relative; background: #141A3D; border: 1px solid #2F3A78; border-radius: 10px; box-shadow: 0 30px 80px rgba(124, 92, 255, 0.35); transform: rotate(1.5deg)">
+<div style="padding: 20px 26px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+<span style="font-weight: 600">TICKET #2019-001</span>
+<span style="background: #C4B5FD; color: #0B0F24; padding: 4px 10px; border-radius: 4px; font-weight: 600">PRIORITÉ HAUTE</span>
+</div>
+<div aria-hidden="true" style="position: relative; border-top: 2px dashed #EEF1FF">
+<span style="position: absolute; left: -13px; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: #0B0F24; border-right: 1.5px solid #EEF1FF"></span>
+<span style="position: absolute; right: -13px; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: #0B0F24; border-left: 1.5px solid #EEF1FF"></span>
+</div>
+<dl style="margin: 0; padding: 22px 26px 26px; display: grid; grid-template-columns: 120px 1fr; gap: 14px 16px; font-size: 15px; line-height: 1.45">
+<dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3ACCF; padding-top: 2px">DEMANDEUR</dt><dd style="margin: 0">Vous</dd>
+<dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3ACCF; padding-top: 2px">CATÉGORIE</dt><dd style="margin: 0">Nouvelle application · Symfony / Laravel</dd>
+<dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3ACCF; padding-top: 2px">DESCRIPTION</dt><dd style="margin: 0">« Il nous faut un back-office pour gérer nos commandes, en ligne pour mars. »</dd>
+<dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3ACCF; padding-top: 2px">ASSIGNÉ À</dt><dd style="margin: 0; font-weight: 600; display: flex; align-items: center; gap: 10px"><span role="img" aria-label="Photo d'Alex" style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #1B2252; border: 2px solid #A78BFA; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #A3ACCF">[PHOTO]</span>Alex</dd>
+<dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3ACCF; padding-top: 2px">STATUT</dt><dd style="margin: 0; display: flex; align-items: center; gap: 8px; color: #86EFAC; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg>Pris en charge sous 48 h</dd>
+</dl>
+</div>
+</section>
+
+<section id="categories" style="background: linear-gradient(160deg, #141A45 0%, #1D1352 100%); color: #EEF1FF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; max-width: 640px">Choisissez la catégorie de votre ticket</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B4BCDB; max-width: 400px">Créer une application, reprendre un code existant ou intervenir sur un point précis : je prends le temps de comprendre votre application avant d'y toucher, et je livre une solution durable, pas un pansement. Chaque demande est prise en charge par moi, de bout en bout.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 20px">
+<article style="background: #1B2252; color: #EEF1FF; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #9DB4FF">CAT-01</span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.15">Nouvelle application</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4BCDB">API REST, back-office ou outil métier en Symfony ou Laravel. Un code testé et documenté, que votre équipe pourra reprendre.</p>
+</article>
+<article style="background: #1B2252; color: #EEF1FF; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #9DB4FF">CAT-02</span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.15">Appli existante en difficulté</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4BCDB">Version dépassée, prestataire parti, bugs qui s'accumulent. J'audite, je stabilise, je mets à jour, sans tout réécrire.</p>
+</article>
+<article style="background: #1B2252; color: #EEF1FF; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #9DB4FF">CAT-03</span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.15">Mise en ligne</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4BCDB">Déploiement, configuration et mise en production. Vous recevez une application qui tourne, pas une archive de code.</p>
+</article>
+<article style="background: #1B2252; color: #EEF1FF; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #9DB4FF">CAT-04</span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.15">Besoin de renfort</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4BCDB">Un développeur backend vite opérationnel pour votre équipe ou votre ESN, en mission ou en régie, à Lille ou en remote.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="aspect-ratio: 4 / 5; background: #1B2252; border: 1px solid #2F3A78; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A3ACCF">[VOTRE PHOTO]</div>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B4BCDB">ASSIGNÉ À · Alex [NOM], Lille</p>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em">Qui traite votre ticket</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #B4BCDB">Développeur backend PHP depuis 2019, je conçois des API, des back-offices et des outils métier en Symfony et Laravel, et je les accompagne jusqu'en production. Avant ça, j'ai passé quatre ans au support, au téléphone avec des utilisateurs bloqués. C'est resté ma façon de travailler : partir du problème réel, livrer une application qui tourne, et vous expliquer ce qui se passe, en clair.</p>
+<div style="display: flex; flex-direction: column; border: 1px solid #2F3A78; border-radius: 8px; background: #141A3D; overflow: hidden">
+<p style="margin: 0; padding: 14px 20px; border-bottom: 1.5px solid #EEF1FF; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600">HISTORIQUE DU TICKET</p>
+<ol style="list-style: none; margin: 0; padding: 8px 20px 12px; font-size: 15px; line-height: 1.5">
+<li style="display: flex; gap: 20px; padding: 10px 0; border-bottom: 1px dashed #2E3768"><span style="flex: 0 0 120px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9DB4FF">2014</span><span>BTS SIO, option réseaux et systèmes</span></li>
+<li style="display: flex; gap: 20px; padding: 10px 0; border-bottom: 1px dashed #2E3768"><span style="flex: 0 0 120px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9DB4FF">2014 – 2018</span><span>Technicien support</span></li>
+<li style="display: flex; gap: 20px; padding: 10px 0; border-bottom: 1px dashed #2E3768"><span style="flex: 0 0 120px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9DB4FF">2018</span><span>Formation développeur web</span></li>
+<li style="display: flex; gap: 20px; padding: 10px 0; border-bottom: 1px dashed #2E3768"><span style="flex: 0 0 120px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9DB4FF">2019 →</span><span>Développeur backend PHP, Symfony et Laravel</span></li>
+<li style="display: flex; gap: 20px; padding: 10px 0"><span style="flex: 0 0 120px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9DB4FF">Aujourd'hui</span><span>En formation Développeur IA</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="resolus" style="background: rgba(15, 20, 48, 0.7); border-top: 1.5px solid #EEF1FF; border-bottom: 1.5px solid #EEF1FF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 44px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em">Tickets résolus</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px">
+<sc-for list="{{cases}}" as="c" hint-placeholder-count="3">
+<article style="position: relative; background: #141A3D; border: 1px solid #2F3A78; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+<span style="position: absolute; top: 22px; right: 20px; transform: rotate(-8deg); border: 2px solid #86EFAC; color: #86EFAC; border-radius: 4px; padding: 3px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">RÉSOLU</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #A3ACCF">{{c.num}}</span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.2; padding-right: 80px">{{c.title}}</h3>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.55">
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3ACCF">PROBLÈME</dt><dd style="margin: 2px 0 0">{{c.problem}}</dd></div>
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3ACCF">INTERVENTION</dt><dd style="margin: 2px 0 0">{{c.action}}</dd></div>
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3ACCF">RÉSULTAT</dt><dd style="margin: 2px 0 0; font-weight: 600">{{c.result}}</dd></div>
+</dl>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9DB4FF">{{c.stack}}</p>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="cycle" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 44px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em">Le cycle de vie de votre ticket</h2>
+<div style="position: relative">
+<div aria-hidden="true" style="position: absolute; top: 9px; left: 10px; right: 10px; height: 2px; background: linear-gradient(90deg, #C4B5FD, #A5B4FC, #7DD3FC, #86EFAC)"></div>
+<ol style="position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<li style="display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #C4B5FD; box-shadow: 0 0 0 6px #0B0F24, 0 0 24px #C4B5FD"></span><span style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #C4B5FD">OUVERT</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Premier échange</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4BCDB">30 minutes en visio ou par téléphone pour cerner votre besoin. Gratuit et sans engagement.</p><a href="#reserver" style="font-size: 15px; font-weight: 600; color: #C4B5FD">Réserver un créneau →</a></li>
+<li style="display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #A5B4FC; box-shadow: 0 0 0 6px #0B0F24, 0 0 24px #A5B4FC"></span><span style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #A5B4FC">QUALIFIÉ</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Proposition</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4BCDB">Périmètre, planning et devis clairs, au forfait ou au TJM. Vous savez ce que vous payez.</p></li>
+<li style="display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #7DD3FC; box-shadow: 0 0 0 6px #0B0F24, 0 0 24px #7DD3FC"></span><span style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #7DD3FC">EN COURS</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Développement</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4BCDB">Des livraisons régulières à tester : vous voyez le projet avancer, pas seulement le résultat final.</p></li>
+<li style="display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #86EFAC; box-shadow: 0 0 0 6px #0B0F24, 0 0 24px #86EFAC"></span><span style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #86EFAC">RÉSOLU</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Mise en ligne &amp; suivi</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4BCDB">Déploiement, documentation de passation, et maintenance si vous le souhaitez.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="ticket" style="background: linear-gradient(160deg, #141A45 0%, #1D1352 100%); color: #EEF1FF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; line-height: 1; letter-spacing: -0.02em">Ouvrez votre ticket.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #B4BCDB">Décrivez votre besoin en quelques lignes. Je vous réponds sous 48 h avec les prochaines étapes.</p>
+<div id="reserver" style="padding: 22px; border: 1px solid #2F3A78; border-radius: 10px; background: rgba(11, 15, 36, 0.55); display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #C4B5FD">PLUS RAPIDE</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55">Réservez directement un appel de 30 min, gratuit et sans engagement.</p>
+<a href="#" style="align-self: flex-start; text-decoration: none; display: flex; align-items: center; gap: 10px; border: 1px solid #C4B5FD; color: #EEF1FF; padding: 13px 20px; border-radius: 6px; font-weight: 600; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Réserver un créneau</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; margin-top: 4px">
+<a href="mailto:[EMAIL]" style="color: #EEF1FF">[EMAIL]</a>
+<a href="#" style="color: #EEF1FF">Profil Malt</a>
+<a href="#" style="color: #EEF1FF">LinkedIn</a>
+<a href="#" style="color: #EEF1FF">GitHub</a>
+</div>
+</div>
+<form style="flex: 999 1 500px; min-width: 0; background: #141A3D; color: #EEF1FF; border-radius: 10px; padding: 30px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; padding-bottom: 14px; border-bottom: 2px dashed #EEF1FF">NOUVEAU TICKET</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600">DEMANDEUR *<input required type="text" placeholder="Votre nom" style="font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; padding: 12px 14px; border: 1px solid #2F3A78; border-radius: 6px; background: #0B0F24"></label>
+<label style="display: flex; flex-direction: column; gap: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600">EMAIL *<input required type="email" placeholder="vous@entreprise.fr" style="font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; padding: 12px 14px; border: 1px solid #2F3A78; border-radius: 6px; background: #0B0F24"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600">CATÉGORIE<select style="font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; padding: 12px 14px; border: 1px solid #2F3A78; border-radius: 6px; background: #0B0F24"><option>CAT-01 · Nouvelle application</option><option>CAT-02 · Appli existante en difficulté</option><option>CAT-03 · Mise en ligne</option><option>CAT-04 · Besoin de renfort</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600">DESCRIPTION *<textarea required rows="4" placeholder="Contexte, objectif, délai souhaité…" style="font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; padding: 12px 14px; border: 1px solid #2F3A78; border-radius: 6px; background: #0B0F24; resize: vertical"></textarea></label>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center">
+<legend style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; margin-bottom: 10px; padding: 0">PRIORITÉ</legend>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 15px"><input type="radio" name="prio"> Pas pressé</label>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 15px"><input type="radio" name="prio" checked> Dans le mois</label>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 15px"><input type="radio" name="prio"> Urgent</label>
+</fieldset>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px"><button type="button" onClick="{{send}}" style="border: 0; background: {{grad}}; color: #0B0F24; padding: 16px 28px; border-radius: 6px; font-weight: 600; font-size: 16px; cursor: pointer; font-family: inherit">Envoyer le ticket</button><span style="font-size: 13px; color: #A3ACCF">* Champs obligatoires</span></div>
+<p style="margin: 0; display: flex; gap: 10px; font-size: 13px; line-height: 1.55; color: #A3ACCF"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 16px; margin-top: 2px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Vos informations servent uniquement à répondre à votre demande. Elles ne sont ni revendues, ni utilisées pour de la prospection.</p>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 16px; padding: 12px 0">
+<span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: #86EFAC; color: #0B0F24; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #86EFAC">TICKET ENREGISTRÉ · STATUT : OUVERT</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1">Merci, votre demande est bien arrivée.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B4BCDB">Je la lis personnellement et je vous réponds sous 48 h, à l'adresse indiquée, avec les prochaines étapes.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px"><a href="#" style="text-decoration: none; background: {{grad}}; color: #0B0F24; padding: 13px 20px; border-radius: 6px; font-weight: 600; font-size: 15px">Réserver un créneau sans attendre</a><button type="button" onClick="{{reset}}" style="background: transparent; border: 1px solid #2F3A78; color: #EEF1FF; padding: 13px 20px; border-radius: 6px; font-weight: 600; font-size: 15px; cursor: pointer; font-family: inherit">Ouvrir un autre ticket</button></div>
+</div>
+</sc-if>
+</form>
+</div>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 26px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #B4BCDB">
+<span>Alex [NOM] — Développeur backend PHP freelance · Lille</span>
+<span>SIRET [VOTRE SIRET] · <a href="#">Mentions légales</a></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"g1":{"editor":"color","default":"#A78BFA","section":"Dégradé"},"g2":{"editor":"color","default":"#7DD3FC","section":"Dégradé"},"$preview":{"width":1440,"height":4450}}'>
+class Component extends DCLogic {
+renderVals() {
+const cases = [
+{ num: 'TICKET #001', title: 'Réservation en ligne pour un salon de coiffure', problem: 'Rendez-vous pris par téléphone, planning tenu à la main.', action: 'Application Symfony de prise de rendez-vous avec back-office pour la gérante.', result: '[Résultat obtenu pour la cliente]', stack: 'Symfony · MySQL' },
+{ num: 'TICKET #002', title: '[Secteur] · [taille d’équipe]', problem: '[Le problème de départ]', action: '[Ce que vous avez fait]', result: '[Ce que ça a changé]', stack: '[Stack]' },
+{ num: 'TICKET #003', title: '[Secteur] · [taille d’équipe]', problem: '[Le problème de départ]', action: '[Ce que vous avez fait]', result: '[Ce que ça a changé]', stack: '[Stack]' }
+];
+const g1 = this.props.g1 ?? '#A78BFA';
+const g2 = this.props.g2 ?? '#7DD3FC';
+const sent = !!(this.state && this.state.sent);
+return { grad: 'linear-gradient(135deg, ' + g1 + ', ' + g2 + ')', cases, sent, notSent: !sent, send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }) };
+}
+}
+</script>
+</body>
+</html>
