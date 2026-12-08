@@ -1,0 +1,77 @@
+---
+import { site } from '../config/site';
+
+const liens = [
+  { href: '#categories', libelle: 'Services' },
+  { href: '#resolus', libelle: 'Tickets résolus' },
+  { href: '#cycle', libelle: 'Méthode' },
+];
+
+const boutonPrincipal =
+  'rounded-md bg-linear-135 from-grad-from to-grad-to font-semibold text-bg';
+---
+
+<header class="mx-auto flex w-full max-w-[1264px] items-center justify-between gap-4 px-5 py-3.5 lg:px-8 lg:py-[22px]">
+  <a href="#top" class="flex items-center gap-2.5 lg:gap-3">
+    <span class="rounded border border-line px-[7px] py-[3px] font-mono text-[11px] font-semibold lg:px-2 lg:py-1 lg:text-xs">#2019</span>
+    <span class="font-display text-lg font-bold lg:text-xl">{site.nom}</span>
+  </a>
+
+  <nav aria-label="Navigation principale" class="hidden items-center gap-7 text-[15px] lg:flex">
+    {liens.map((lien) => <a href={lien.href} class="hover:text-accent">{lien.libelle}</a>)}
+    <a href="#ticket" class:list={[boutonPrincipal, 'px-5 py-3']}>Ouvrir un ticket</a>
+  </nav>
+
+  <button
+    type="button"
+    aria-label="Ouvrir le menu"
+    aria-expanded="false"
+    aria-controls="menu-mobile"
+    data-menu-bouton
+    class="group flex size-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-text/6 lg:hidden"
+  >
+    <svg aria-hidden="true" class="group-aria-expanded:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    <svg aria-hidden="true" class="hidden group-aria-expanded:block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+  </button>
+</header>
+
+<nav id="menu-mobile" aria-label="Navigation principale" hidden class="mx-5 mb-2 rounded-lg border border-line bg-surface p-2 lg:hidden">
+  <ul class="flex flex-col">
+    {
+      liens.map((lien) => (
+        <li>
+          <a href={lien.href} class="flex min-h-11 items-center rounded-md px-4 text-[15px] hover:bg-surface-2 hover:text-accent">
+            {lien.libelle}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <a href="#ticket" class:list={[boutonPrincipal, 'mt-2 flex min-h-11 items-center justify-center px-5 text-[15px]']}>Ouvrir un ticket</a>
+</nav>
+
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>('[data-menu-bouton]');
+  const menu = document.getElementById('menu-mobile');
+
+  if (bouton && menu) {
+    const estOuvert = () => bouton.getAttribute('aria-expanded') === 'true';
+    const basculer = (ouvert: boolean) => {
+      bouton.setAttribute('aria-expanded', String(ouvert));
+      menu.hidden = !ouvert;
+    };
+
+    bouton.addEventListener('click', () => basculer(!estOuvert()));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && estOuvert()) {
+        basculer(false);
+        bouton.focus();
+      }
+    });
+
+    menu.querySelectorAll('a').forEach((lien) => {
+      lien.addEventListener('click', () => basculer(false));
+    });
+  }
+</script>
