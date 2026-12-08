@@ -4,6 +4,8 @@
  * Les valeurs entre crochets restent telles quelles tant qu'Alex ne fournit pas le contenu.
  */
 export interface SiteConfig {
+  /** Prénom seul, affiché là où la maquette n'utilise pas le nom complet (ticket « Assigné à »). */
+  prenom: string;
   nom: string;
   ville: string;
   email: string;
@@ -22,6 +24,7 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
+  prenom: "Alex",
   nom: "Alex [NOM]",
   ville: "Lille",
   email: "[EMAIL]",
