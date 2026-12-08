@@ -32,6 +32,11 @@
   --color-status-progress: #7DD3FC;
   --color-status-done: #86EFAC;
 
+  /* Halos radiaux du fond de page (utilisés en transparence par bg-halos) */
+  --color-halo-violet: #7C5CFF;
+  --color-halo-blue: #38BDF8;
+  --color-halo-indigo: #6366F1;
+
   /* Typographies : titres, texte, libellés « ticket » */
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
@@ -45,5 +50,26 @@
 
   body {
     @apply bg-bg font-sans text-text antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Fond de page : halos violet (haut droite), bleu clair (haut gauche), indigo (bas). */
+@utility bg-halos {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(420px 380px at 100% 0%, color-mix(in srgb, var(--color-halo-violet) 42%, transparent), transparent 65%),
+    radial-gradient(360px 320px at 0% 22%, color-mix(in srgb, var(--color-halo-blue) 22%, transparent), transparent 62%),
+    radial-gradient(420px 420px at 50% 100%, color-mix(in srgb, var(--color-halo-indigo) 20%, transparent), transparent 60%);
+
+  @variant lg {
+    background-image:
+      radial-gradient(900px 620px at 92% -5%, color-mix(in srgb, var(--color-halo-violet) 38%, transparent), transparent 62%),
+      radial-gradient(760px 520px at -5% 12%, color-mix(in srgb, var(--color-halo-blue) 20%, transparent), transparent 60%),
+      radial-gradient(900px 700px at 50% 100%, color-mix(in srgb, var(--color-halo-indigo) 18%, transparent), transparent 60%);
   }
 }

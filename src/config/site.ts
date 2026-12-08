@@ -17,6 +17,8 @@ export interface SiteConfig {
   };
   /** Passer à false en cas de CDI : retire la catégorie CAT-04 et l'option du formulaire. */
   offreRenfort: boolean;
+  /** Meta description par défaut des pages (environ 150 caractères). */
+  metaDescription: string;
 }
 
 export const site: SiteConfig = {
@@ -28,4 +30,5 @@ export const site: SiteConfig = {
   calcomUrl: "[LIEN CAL.COM]",
   liens: { malt: "", linkedin: "", github: "" },
   offreRenfort: true, // passer à false en cas de CDI (retire CAT-04)
+  metaDescription: "[META DESCRIPTION]",
 };
