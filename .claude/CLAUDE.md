@@ -57,7 +57,7 @@ docs/
 - Une issue = une branche = une PR.
 - Branche : `feat/<numéro>-<description-courte>` (ou `fix/…`, `chore/…`).
 - Commits : format Conventional Commits, description en français. Ex. : `feat(hero): ajoute le composant Ticket`.
-- La PR contient `Closes #<numéro>`, un résumé des changements et des captures en 390 px et 1440 px.
+- La PR contient `Closes #<numéro>` et un résumé des changements. Pas de captures d'écran dans GitHub.
 - **Ne jamais fusionner une PR.** Alex relit et fusionne.
 - Ne pas modifier `docs/SPEC.md` ni `docs/maquette/` sans qu'une issue le demande.
 
