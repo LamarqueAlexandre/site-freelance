@@ -1,0 +1,43 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Historique from './Historique.astro';
+import { site } from '../config/site';
+import { historique } from '../config/historique';
+
+interface Props {
+  /** Photo d'Alex ; un emplacement [VOTRE PHOTO] s'affiche tant qu'elle manque. */
+  photo?: ImageMetadata;
+}
+
+const { photo } = Astro.props;
+const cadrePhoto = 'h-[120px] w-24 rounded-[10px] border border-line lg:aspect-[4/5] lg:h-auto lg:w-full';
+---
+
+<section aria-labelledby="profil-titre" class="mx-auto grid w-full max-w-[1264px] grid-cols-[96px_1fr] items-center gap-x-4 gap-y-5 px-5 py-14 lg:grid-cols-[300px_1fr] lg:items-start lg:gap-x-14 lg:px-8 lg:py-24">
+  <div class="flex flex-col gap-[18px]">
+    {
+      photo ? (
+        <Image src={photo} alt={`Photo de ${site.prenom}`} width={600} height={750} class:list={[cadrePhoto, 'object-cover']} />
+      ) : (
+        <div role="img" aria-label={`Photo de ${site.prenom}`} class:list={[cadrePhoto, 'flex items-center justify-center bg-surface-2 text-center font-mono text-[10px] text-subtle lg:text-[13px]']}>
+          <span class="max-w-[7ch] lg:max-w-none">[VOTRE PHOTO]</span>
+        </div>
+      )
+    }
+    <p class="hidden font-mono text-[13px] text-muted lg:block">ASSIGNÉ À · {site.nom}, {site.ville}</p>
+  </div>
+
+  <div class="contents lg:flex lg:flex-col lg:gap-7">
+    <div class="flex flex-col gap-1.5">
+      <p class="font-mono text-[11px] text-subtle lg:hidden">ASSIGNÉ À</p>
+      <h2 id="profil-titre" class="font-display text-[28px] leading-[1.08] font-bold tracking-[-0.02em] lg:text-5xl lg:leading-[1.05]">Qui traite votre ticket</h2>
+    </div>
+    <p class="col-span-2 text-[15px] leading-[1.65] text-muted lg:text-lg">
+      Développeur backend PHP depuis 2019, je conçois des API, des back-offices et des outils métier en Symfony et Laravel, et je les accompagne jusqu'en production. Avant ça, j'ai passé quatre ans au support, au téléphone avec des utilisateurs bloqués. C'est resté ma façon de travailler : partir du problème réel, livrer une application qui tourne, et vous expliquer ce qui se passe, en clair.
+    </p>
+    <div class="col-span-2">
+      <Historique etapes={historique} />
+    </div>
+  </div>
+</section>
