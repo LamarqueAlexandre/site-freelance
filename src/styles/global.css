@@ -26,6 +26,9 @@
   --color-section-from: #141A45;
   --color-section-to: #1D1352;
 
+  /* Fond de la section Tickets résolus (utilisé à 70 % : bg-band/70) */
+  --color-band: #0F1430;
+
   /* Statuts des tickets */
   --color-status-open: #C4B5FD;
   --color-status-qualified: #A5B4FC;
